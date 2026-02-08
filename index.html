@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كازينو الملك - فواكه وسبعات</title>
+    <style>
+        body { background: #0b0b0b; color: gold; text-align: center; font-family: 'Cairo', sans-serif; direction: rtl; }
+        .casino-container { margin-top: 30px; border: 8px solid #ffd700; display: inline-block; padding: 25px; border-radius: 30px; background: radial-gradient(#222, #000); box-shadow: 0 0 20px gold; }
+        .slots-row { display: flex; justify-content: center; gap: 10px; font-size: 80px; margin: 20px 0; background: #fff; border-radius: 15px; padding: 10px; }
+        .bet-info { font-size: 20px; color: #fff; margin-bottom: 15px; }
+        button { background: linear-gradient(180deg, #ffcc00, #cc9900); border: none; padding: 15px 50px; font-size: 25px; font-weight: bold; border-radius: 50px; cursor: pointer; color: #000; box-shadow: 0 6px #666; transition: 0.1s; }
+        button:active { transform: translateY(4px); box-shadow: 0 2px #666; }
+        #status { font-size: 22px; margin-top: 20px; min-height: 30px; color: #00ff00; }
+    </style>
+</head>
+<body>
+    <h1>🎰 إمبراطورية الفواكه والسبعات 🎰</h1>
+    <div class="casino-container">
+        <div class="bet-info">الرهان الحالي: <b>300 ليرة</b></div>
+        <div class="slots-row" id="slots">🍎🍒7️⃣</div>
+        <button onclick="spin()">إسحب المقبض!</button>
+        <div id="status">جاهز للربح؟</div>
+    </div>
+
+    <script>
+        // الأصوات الاحترافية
+        const spinSfx = new Audio('https://www.soundjay.com/misc/sounds/slot-machine-pull-1.mp3');
+        const winSfx = new Audio('https://www.soundjay.com/misc/sounds/win-chime-1.mp3');
+        const failSfx = new Audio('https://www.soundjay.com/misc/sounds/button-10.mp3');
+
+        // رموز اللعبة (الفواكه، الشيبس، والسبعات)
+        const symbols = ['🍎', '🍒', '🍇', '🍉', '🍋', '🍟', '7️⃣', '💎'];
+
+        function spin() {
+            spinSfx.play(); // صوت بدء الدوران
+            document.getElementById('status').innerText = "جاري الدوران...";
+           
+            let counter = 0;
+            let interval = setInterval(() => {
+                const s1 = symbols[Math.floor(Math.random() * symbols.length)];
+                const s2 = symbols[Math.floor(Math.random() * symbols.length)];
+                const s3 = symbols[Math.floor(Math.random() * symbols.length)];
+                document.getElementById('slots').innerText = s1 + " " + s2 + " " + s3;
+                counter++;
+
+                if (counter > 15) {
+                    clearInterval(interval);
+                    finalizeResult(s1, s2, s3);
+                }
+            }, 100);
+        }
+
+        function finalizeResult(s1, s2, s3) {
+            if (s1 === s2 && s2 === s3) {
+                winSfx.play(); // صوت فوز ضخم
+                if (s1 === '7️⃣') {
+                    document.getElementById('status').innerText = "💰 جاكبوت! السبعات جابتلك الحظ!";
+                } else {
+                    document.getElementById('status').innerText = "🎉 مبروك! فوز ثلاثي مذهل!";
+                }
+            } else if (s1 === s2 || s2 === s3 || s1 === s3) {
+                document.getElementById('status').innerText = "✨ فوز بسيط! قربت من الجائزة!";
+            } else {
+                failSfx.play(); // صوت خسارة خفيف
+                document.getElementById('status').innerText = "حظاً أوفر.. حاول مرة ثانية!";
+            }
+        }
+    </script>
+</body>
+</html>
